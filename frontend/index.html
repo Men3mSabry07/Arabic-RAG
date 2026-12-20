@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <title>مساعد المعرفة العربية · Arabic RAG</title>
+  <meta name="description" content="مساعد محادثة عربي يعتمد على الاسترجاع الدلالي من قاعدة معرفة عربية، ويعرض الإجابة مع مقاطع المصادر ودرجات التشابه." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d9488'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='white' font-family='Tahoma'%3E%D8%B9%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ======================= Header ======================= -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+            <path d="M10 8.5h6M10 12h4" />
+          </svg>
+        </div>
+        <div class="brand__text">
+          <h1 class="brand__title">مساعد المعرفة العربية</h1>
+          <p class="brand__subtitle">استرجاع دلالي · إجابات موثّقة بالمصادر</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="engine-badge" title="تُولَّد الإجابات بواسطة Gemma اعتمادًا على المقاطع المسترجعة">
+          <span class="engine-badge__dot" aria-hidden="true"></span>
+          RAG · Gemma
+        </span>
+        <button type="button" id="newChatBtn" class="btn btn--ghost">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
+            <path d="M12 8v6M9 11h6" />
+          </svg>
+          <span>محادثة جديدة</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================= Chat ======================= -->
+    <main class="chat" id="chat">
+      <div class="chat__inner">
+
+        <section class="empty" id="emptyState" aria-labelledby="emptyTitle">
+          <div class="empty__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
+              <circle cx="12" cy="12" r="3.4" />
+            </svg>
+          </div>
+
+          <h2 id="emptyTitle">مرحبًا بك في مساعد المعرفة</h2>
+          <p>
+            اطرح سؤالك بالعربية، وسيبحث المساعد في قاعدة المعرفة عن المقاطع الأكثر صلة،
+            ثم يصوغ إجابة اعتمادًا عليها ويعرض لك المصادر ودرجات التشابه.
+          </p>
+
+          <ul class="pipeline" aria-label="كيف يعمل المساعد">
+            <li>استرجاع دلالي</li>
+            <li>توليد بـ Gemma</li>
+            <li>مصادر موثّقة</li>
+          </ul>
+
+          <h3 class="suggestions__title">جرّب أحد الأسئلة التالية</h3>
+          <div class="suggestions" id="suggestions">
+            <button type="button" class="suggestion" data-question="ما هي عاصمة موريتانيا؟">
+              <span class="suggestion__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18" />
+                </svg>
+              </span>
+              <span class="suggestion__text">ما هي عاصمة موريتانيا؟</span>
+            </button>
+
+            <button type="button" class="suggestion" data-question="أين تقع موريتانيا وما الدول التي تحدّها؟">
+              <span class="suggestion__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3Z" />
+                  <path d="M9 7v13M15 4v13" />
+                </svg>
+              </span>
+              <span class="suggestion__text">أين تقع موريتانيا وما الدول التي تحدّها؟</span>
+            </button>
+
+            <button type="button" class="suggestion" data-question="من هو المدرب الأكثر فوزًا في تاريخ كأس العالم؟">
+              <span class="suggestion__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 21h8M12 17v4" />
+                  <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" />
+                  <path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" />
+                </svg>
+              </span>
+              <span class="suggestion__text">من هو المدرب الأكثر فوزًا في تاريخ كأس العالم؟</span>
+            </button>
+
+            <button type="button" class="suggestion" data-question="ما هي أبرز معالم مدينة بيروت؟">
+              <span class="suggestion__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21h18M5 21V9l7-5 7 5v12" />
+                  <path d="M9 21v-5h6v5M9 12h.01M15 12h.01" />
+                </svg>
+              </span>
+              <span class="suggestion__text">ما هي أبرز معالم مدينة بيروت؟</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="سجل المحادثة"></div>
+
+      </div>
+    </main>
+
+    <!-- ======================= Composer ======================= -->
+    <footer class="composer-wrap">
+      <form class="composer" id="composerForm" autocomplete="off">
+        <div class="composer__box">
+          <label class="sr-only" for="questionInput">اكتب سؤالك</label>
+          <textarea
+            id="questionInput"
+            class="composer__input"
+            rows="1"
+            maxlength="2000"
+            placeholder="اكتب سؤالك هنا…"
+            spellcheck="false"
+          ></textarea>
+          <button type="submit" id="sendBtn" class="send-btn" disabled aria-label="إرسال السؤال">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21.5 12 3 4.5l3.2 7.5L3 19.5 21.5 12Z" />
+              <path d="M6.2 12h15.3" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="composer__meta">
+          <span class="composer__hint"><kbd>Enter</kbd> للإرسال · <kbd>Shift</kbd> + <kbd>Enter</kbd> لسطر جديد</span>
+          <span class="composer__note">الإجابة مبنية على المصادر المسترجعة فقط</span>
+        </div>
+      </form>
+    </footer>
+
+  </div>
+
+  <noscript>
+    <div class="noscript">يحتاج هذا التطبيق إلى تفعيل JavaScript في المتصفح.</div>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>

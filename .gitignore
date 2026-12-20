@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+__pycache__/
+*.py[cod]
+Data/raw.jsonl
+Data/chunks.jsonl
+Data/final_cleaned_passages.jsonl
+Data/preprocessed_knowledge_base.jsonl
